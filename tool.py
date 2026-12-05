@@ -4,6 +4,7 @@ stock = {}
 cart = {}
 tools_name_a = []
 tools_name_r = []
+password = 12345678
 while True:
     print("---------------------------------------")
     print("Welcome sir please identify yourself...")
@@ -19,9 +20,15 @@ while True:
         print("Invalid number! Please type a valid number...")
         continue
     if op == 1:
-        print("Hello")
+        while True:
+            print("Welcome sir how would you like us to assit you??")
+            print("1. Rent new tools..")
+            print("2. Return old tools..")
+            print("3. Return to the main menu..")
+
     elif op == 2:
-        print("Hello")
+        while True:
+            print("Enter the password: ")
     elif op == 3:
         print("Thanks for visiting sir...")
         break
