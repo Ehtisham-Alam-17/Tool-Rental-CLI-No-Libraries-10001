@@ -2,12 +2,12 @@ comments = []
 offshelf = {}
 initial_stock = {"Hammer" : {"price":80, "quantity":20}, "Pliers":{"price":50, "quantity":20}, "Chainsaw":{"price":150, "quantity":20}}
 stock = initial_stock
-cart = {}
 tools_name_a = ["Hammer", "Pliers", "Chainsaw"]
 tools_name_r = []
 limit = 15
 password = 12345678
-def rent_tools(cart):
+def rent_tools():
+     cart = {}
      while True:
         c = 1
         for x in stock:
@@ -23,18 +23,27 @@ def rent_tools(cart):
             print("Invalid number! Please type a valid number...")
             continue
         if op2 <= len(tools_name_a) and op2 > 0:
-            if tools_name_a[op2-1] not in cart:
-                cart[tools_name_a[op2-1]] = {"price": stock[tools_name_a[op2-1]]["price"], "quantity":1}
-                print(f"{tools_name_a[op2-1]} added to the cart succesfuly..")
-                stock[tools_name_a[op2-1]]["quantity"] -= 1
-                continue
-            elif tools_name_a[op2-1] in cart:
-                cart[tools_name_a[op2-1]]["quantity"] += 1
-                print(f"{tools_name_a[op2-1]} added to the cart succesfuly..")
-                stock[tools_name_a[op2-1]]["quantity"] -= 1
-                continue
+            quan = 0
+            if len(cart)>0:
+                for x in cart:
+                    quan += cart[x]["quantity"]
+            if quan < 15:
+
+                if tools_name_a[op2-1] not in cart:
+                    cart[tools_name_a[op2-1]] = {"price": stock[tools_name_a[op2-1]]["price"], "quantity":1}
+                    print(f"{tools_name_a[op2-1]} added to the cart succesfuly..")
+                    stock[tools_name_a[op2-1]]["quantity"] -= 1
+                    continue
+                elif tools_name_a[op2-1] in cart:
+                    cart[tools_name_a[op2-1]]["quantity"] += 1
+                    print(f"{tools_name_a[op2-1]} added to the cart succesfuly..")
+                    stock[tools_name_a[op2-1]]["quantity"] -= 1
+                    continue
+                else:
+                    print("Error! Please try again...")
+                    continue
             else:
-                print("Error! Please try again...")
+                print("Maximum tool limit reaches. Please checkout, Thankyou!")
                 continue
         elif op2 == len(tools_name_a) + 1:
             p = 1
@@ -105,7 +114,7 @@ while True:
                 print("Invalid number! Please type a valid number...")
                 continue
             if op1 == 1:
-                rent_tools(cart)
+                rent_tools()
             elif op1 == 2:
                 return_tools()
             elif op1 == 3:
