@@ -61,6 +61,25 @@ def rent_tools():
                 p += 1
                 total += cart[x]["quantity"] * cart[x]["price"]
             print(f"Total: ${total}")
+            discount = 0
+            d_total = 0
+            if total < 400:
+                discount = 0
+                d_total = total
+            elif total < 600:
+                discount = (total//100)*5
+                d_total = total - discount
+            elif total < 800:
+                discount = (total//100)*10
+                d_total = total - discount
+            elif total < 1000:
+                discount = (total//100)*15
+                d_total = total - discount
+            elif total > 999:
+                discount = (total//100)*20
+                d_total = total - discount
+            print(f"Discount applied: ${discount}")
+            print(f"Payable amount: ${d_total}")
             print("Thanks for shopping with us. Please leave us some feedback:")
             com = input()
             comments.append(com)
@@ -105,8 +124,8 @@ while True:
             print("Welcome sir how would you like us to assit you??")
             print("1. Rent new tools..")
             print("2. Return old tools..")
-            print("3. Return to the main menu..")
-            print("4. Rules and regulations..")
+            print("3. Rules and regulations..")
+            print("4. Return to the main menu..")
             x1 = input()
             try:
                 op1 = int(x1)
